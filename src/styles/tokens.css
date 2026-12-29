@@ -1,0 +1,74 @@
+/*
+ * Design tokens. Tailwind's default colors, type sizes, radii, shadows and
+ * tracking are cleared so that only the values below produce utilities.
+ */
+
+/* Values that change with the viewport. Exposed to Tailwind further down. */
+:root {
+  --gutter: 1rem;
+  --section: 1.5rem;
+  --header: 4.5rem;
+
+  @variant md {
+    --gutter: 2rem;
+  }
+
+  @variant lg {
+    --gutter: 4.5rem;
+    --section: 2rem;
+  }
+}
+
+@theme {
+  --color-*: initial;
+  --color-canvas: #ffffff; /* page */
+  --color-surface: #fafafa; /* behind product cut-outs */
+  --color-ink: #000000; /* text, solid buttons */
+  --color-muted: #6b6b6b; /* secondary text, inactive navigation */
+  --color-line: #e5e5e5; /* decorative dividers only */
+  --color-control: #767676; /* boundaries of inputs and other controls */
+  --color-critical: #b3261e; /* errors */
+  --color-inverse: #ffffff; /* text on ink or photography */
+  --color-scrim: rgb(0 0 0 / 0.25);
+
+  --text-*: initial;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.5rem;
+  --text-title--font-weight: 500;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2rem;
+  --text-heading--font-weight: 500;
+  --text-display: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 300;
+  --text-display--letter-spacing: -0.02em;
+
+  --tracking-*: initial;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-label: 0.04em;
+
+  /* Square corners. `rounded-full` still works for circular icon buttons. */
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --ease-editorial: cubic-bezier(0.5, 0, 0, 1);
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: var(--ease-editorial);
+}
+
+@theme inline {
+  --font-sans: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-gutter: var(--gutter); /* page side padding */
+  --spacing-section: var(--section); /* between page sections */
+  --spacing-header: var(--header); /* header height */
+  --spacing-control: 3rem; /* button and input height */
+  --spacing-seam: 0.125rem; /* between tiles in a product grid */
+}

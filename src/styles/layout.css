@@ -1,0 +1,67 @@
+/* Layout primitives. Declared with @utility so they accept variants. */
+
+/* Full-width row with the page gutter. Imagery sits outside it, edge to edge. */
+@utility shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/* Centred reading or form column. */
+@utility shell-narrow {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Vertical rhythm between stacked sections. */
+@utility stack-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section);
+}
+
+/* Left item, centred wordmark, right actions. */
+@utility header-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header);
+  padding-inline: var(--gutter);
+
+  & > :last-child {
+    justify-self: end;
+  }
+}
+
+/* Two columns on phones, four from lg. Edge to edge, hairline seams. */
+@utility product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-seam);
+  row-gap: --spacing(8);
+
+  @variant lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: --spacing(12);
+  }
+}
+
+/* Paired campaign tiles, side by side at every width. */
+@utility editorial-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Gallery and details stacked on phones; details take a side column from lg. */
+@utility product-detail {
+  display: grid;
+  gap: --spacing(8);
+  padding-inline: var(--gutter);
+
+  @variant lg {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: --spacing(16);
+  }
+}

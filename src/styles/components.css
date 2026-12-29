@@ -1,0 +1,212 @@
+/*
+ * Component primitives. They live in the components layer, so any Tailwind
+ * utility on the same element overrides them.
+ */
+@layer components {
+  /* Buttons: .btn plus one variant. */
+  .btn {
+    display: inline-flex;
+    min-height: var(--spacing-control);
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(2);
+    padding: --spacing(2) --spacing(6);
+    border: 1px solid transparent;
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-editorial);
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+
+  .btn-solid {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-inverse);
+
+    &:hover {
+      background: var(--color-canvas);
+      color: var(--color-ink);
+    }
+  }
+
+  .btn-outline {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+
+    &:hover {
+      background: var(--color-ink);
+      color: var(--color-inverse);
+    }
+  }
+
+  /* Primary action on photography. */
+  .btn-light {
+    background: var(--color-canvas);
+    border-color: var(--color-canvas);
+    color: var(--color-ink);
+
+    &:hover {
+      background: transparent;
+      color: var(--color-inverse);
+    }
+  }
+
+  /* Secondary action on photography. */
+  .btn-on-media {
+    background: var(--color-scrim);
+    border-color: var(--color-inverse);
+    color: var(--color-inverse);
+
+    &:hover {
+      background: var(--color-canvas);
+      color: var(--color-ink);
+    }
+  }
+
+  .btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Links: underlined in running text, quiet in navigation and footers. */
+  .link,
+  .link-quiet {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--default-transition-duration)
+      var(--ease-editorial);
+  }
+
+  .link:hover,
+  .link-quiet {
+    text-decoration-color: transparent;
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Category row. Scrolls sideways on narrow screens. */
+  .subnav {
+    display: flex;
+    gap: --spacing(4);
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--color-line);
+    scrollbar-width: none;
+    white-space: nowrap;
+
+    & a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      font-size: var(--text-caption);
+      color: var(--color-muted);
+    }
+
+    & a:hover,
+    & a[aria-current="page"] {
+      color: var(--color-ink);
+    }
+
+    & a[aria-current="page"] {
+      font-weight: 700;
+    }
+
+    /* Keep the focus ring inside the scroll container. */
+    & a:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  /* Product card: image on a flat surface, then name and price. No border. */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--color-surface);
+
+    & > img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @variant lg {
+      aspect-ratio: 1;
+    }
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: --spacing(2);
+    padding: --spacing(3);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+  }
+
+  /* Campaign tile: full-bleed image with a centred caption at the bottom. */
+  .media-tile {
+    position: relative;
+    display: grid;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-ink);
+
+    & > * {
+      grid-area: 1 / 1;
+      min-height: 0;
+    }
+
+    & > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @variant lg {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* A wide lead tile. */
+  .media-tile-hero {
+    @variant lg {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .media-caption {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: end;
+    gap: --spacing(3);
+    padding: --spacing(16) --spacing(4) --spacing(8);
+    /* Keeps white text legible over a bright photograph. */
+    background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+    color: var(--color-inverse);
+    text-align: center;
+  }
+}
