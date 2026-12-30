@@ -30,7 +30,7 @@ No test framework is installed, so there is no test command.
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill it in. `npm run build` succeeds without it, but logs Better Auth errors about the default secret and missing base URL.
+Copy `.env.example` to `.env.local` and fill it in. `src/lib/auth.ts` rejects a missing, default or short (under 32 characters) auth secret, so `npm run build` fails without one. Generate it with `openssl rand -base64 32`.
 
 Next.js loads `.env.local` itself. Drizzle Kit runs outside Next.js, so `drizzle.config.ts` and the seed script import `src/db/load-env.ts`, which loads the same `.env*` files as Next.js. `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are read by Better Auth directly and do not appear in the source.
 
