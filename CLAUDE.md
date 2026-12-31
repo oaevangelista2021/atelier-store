@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-An eCommerce app at the scaffolding stage: Next.js App Router, Tailwind CSS v4, Better Auth, Drizzle ORM and Neon Postgres. The tooling and auth wiring exist, with a homepage and product pages that read products, categories and stock from the database. There is no cart, checkout or sign-in yet.
+An eCommerce app at the scaffolding stage: Next.js App Router, Tailwind CSS v4, Better Auth, Drizzle ORM and Neon Postgres. The tooling and auth wiring exist, with a homepage and product pages that read products, categories and stock from the database. The cart is kept in the browser (`src/lib/cart.ts`). Shoppers can sign up and sign in with email and password. There is no checkout, email verification or password reset yet.
 
 ## Commands
 
@@ -58,12 +58,8 @@ Tailwind's default colors, type sizes, radii, shadows and tracking are cleared i
 
 The direction is a restrained luxury retail look: square corners, no shadows, monochrome interface with color coming from photography, edge-to-edge imagery, light theme only.
 
-## Auth tables
+## Auth
 
-Better Auth's tables have not been created, so every `/api/auth/*` request returns a 500 (schema mismatch). To create them:
+Email and password sign-in is enabled in `src/lib/auth.ts`. Better Auth's tables are in `src/db/auth-schema.ts`, generated with `npx auth@latest generate --output src/db/auth-schema.ts` and re-exported from `src/db/schema.ts`. Regenerate it after adding Better Auth plugins that need their own tables or columns, then `npm run db:generate` and `npm run db:migrate`.
 
-1. `npx auth@latest generate --output src/db/auth-schema.ts`
-2. Add `export * from "./auth-schema";` to `src/db/schema.ts`
-3. `npm run db:generate`, then `npm run db:migrate`
-
-Sign-in methods are then enabled in `src/lib/auth.ts`. Regenerate the schema after adding Better Auth plugins that need their own tables or columns.
+Pages that need a user call `auth.api.getSession` inside `<Suspense>` and redirect to `/sign-in` without one (see `src/app/account/page.tsx`).

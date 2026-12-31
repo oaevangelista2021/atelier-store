@@ -33,7 +33,8 @@ function assertStrongSecrets() {
 assertStrongSecrets();
 
 // Reads the secret and BETTER_AUTH_URL from the environment.
-// No sign-in methods are enabled yet.
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg" }),
+  // No email verification or password reset yet: both need an email provider.
+  emailAndPassword: { enabled: true },
 });

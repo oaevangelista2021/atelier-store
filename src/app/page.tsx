@@ -26,9 +26,9 @@ export default async function Home() {
               The winter wardrobe
             </h1>
             <div className="flex flex-wrap justify-center gap-3">
-              <a href="#new-in" className="btn btn-light">
+              <Link href="/new-arrivals" className="btn btn-light">
                 Shop new in
-              </a>
+              </Link>
               <a href="#tailoring" className="btn btn-on-media">
                 View tailoring
               </a>

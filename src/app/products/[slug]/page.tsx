@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AddToCart } from "@/components/add-to-cart";
 import { ProductSection } from "@/components/product-section";
 import {
   getProduct,
@@ -83,12 +84,12 @@ async function ProductDetail({
   const product = await getProduct((await params).slug);
   if (!product) notFound();
 
-  // Where the breadcrumb leads: a homepage section, if the product is in one.
+  // Where the breadcrumb leads, if the product belongs to a listed section.
   const section =
     product.category.group === "accessories"
       ? { title: "Accessories", href: "/#accessories" }
       : product.isNew
-        ? { title: "New in", href: "/#new-in" }
+        ? { title: "New in", href: "/new-arrivals" }
         : null;
   const views = [
     { src: product.image.src, alt: product.image.alt },
@@ -151,7 +152,14 @@ async function ProductDetail({
 
           <div className="flex flex-col gap-6 lg:sticky lg:top-header lg:self-start lg:pt-6">
             <div className="flex flex-col gap-2">
-              <p className="text-caption text-muted">{product.category.name}</p>
+              <p className="text-caption">
+                <Link
+                  href={`/categories/${product.category.slug}`}
+                  className="link inline-block py-1"
+                >
+                  {product.category.name}
+                </Link>
+              </p>
               <h1 className="text-heading">{product.name}</h1>
               <p className="text-title">{formatPrice(product.priceCents)}</p>
             </div>
@@ -159,6 +167,12 @@ async function ProductDetail({
             <p className="border-y border-line py-4 text-caption font-bold">
               {stockLabel(product.stock)}
             </p>
+
+            <AddToCart
+              key={product.slug}
+              slug={product.slug}
+              stock={product.stock}
+            />
 
             <p className="text-body">{product.description}</p>
 
